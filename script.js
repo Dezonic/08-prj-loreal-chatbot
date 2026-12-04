@@ -4,7 +4,7 @@
 // ======================================
 
 // Replace this with your actual Cloudflare Worker URL.
-const WORKER_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+const WORKER_URL = "https://wanderbot-worker.jaydf28.workers.dev/";
 
 // Store conversation history.
 let conversationHistory = [];
