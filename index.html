@@ -1,64 +1,230 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chat Assistant</title>
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your personal L'Oreal Beauty Assistant">
+    <title>L'Oréal Beauty Assistant</title>
 
-  <body>
-    <div class="page-wrapper">
-      <!------- Header / Branding ------->
-      <header class="site-header">
-        <h1 class="site-title">Smart Product Advisor</h1>
-      </header>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-      <!------- Chat Area ------->
-      <main>
-        <section class="chatbox">
-          <div id="chatWindow" class="chat-window">
-            <!-- messages will be appended here via JS -->
-          </div>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
 
-          <form id="chatForm" class="chat-form">
-            <label for="userInput" class="visually-hidden">Message</label>
-            <input
-              id="userInput"
-              name="userInput"
-              type="text"
-              placeholder="Ask me about products or routines…"
-              autocomplete="off"
-              required
-            />
-            <button type="submit" id="sendBtn">
-              <span class="material-icons">send</span>
-              <span class="visually-hidden">Send</span>
-            </button>
-          </form>
-        </section>
-      </main>
+<body>
 
-      <!------- Footer Links ------->
-      <footer class="site-footer">
-        <p>&copy; 2025 Company Name. All rights reserved.</p>
-        <nav>
-          <!-- These URLs are placeholders -->
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Use</a>
-          <a href="#">Contact</a>
-        </nav>
-      </footer>
-    </div>
+<header class="header">
+    <div class="logo">L'ORÉAL <span>PARIS</span></div>
 
-    <script src="script.js"></script>
-  </body>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Beauty Categories</a>
+        <a href="#assistant">AI Assistant</a>
+    </nav>
+
+    <a href="#assistant" class="header-button">Explore Beauty ↗</a>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+            <p class="eyebrow">YOUR PERSONAL BEAUTY COMPANION</p>
+
+            <h1>
+                Beauty begins<br>
+                with <em>you.</em>
+            </h1>
+
+            <p class="hero-description">
+                Discover beauty made personal. Explore skincare,
+                makeup, haircare, and fragrances with help from
+                your own AI-powered beauty assistant.
+            </p>
+
+            <a href="#assistant" class="primary-button">
+                Start a Conversation →
+            </a>
+        </div>
+
+        <div class="hero-design">
+            <div class="circle circle-one"></div>
+            <div class="circle circle-two"></div>
+
+            <div class="center-circle">
+                <span>BEAUTY</span>
+                <span>FOR ALL</span>
+            </div>
+
+            <p>SCIENCE · CREATIVITY · BEAUTY</p>
+        </div>
+
+    </section>
+
+    <section class="categories" id="categories">
+        <span>SKINCARE</span>
+        <span>MAKEUP</span>
+        <span>HAIRCARE</span>
+        <span>FRAGRANCE</span>
+    </section>
+
+    <section class="assistant-section" id="assistant">
+
+        <div class="section-heading">
+            <p class="eyebrow">LET'S FIND YOUR NEXT FAVORITE</p>
+
+            <h2>
+                Meet your beauty <em>assistant.</em>
+            </h2>
+
+            <p>
+                Have questions about beauty? Let's find something
+                that works for you.
+            </p>
+        </div>
+
+        <div class="chat-layout">
+
+            <aside class="sidebar">
+
+                <div class="sidebar-icon">L</div>
+
+                <h3>
+                    Good beauty advice starts with a conversation.
+                </h3>
+
+                <p>
+                    Tell us about your preferences, your routine,
+                    or the look you want to create.
+                </p>
+
+                <div class="sidebar-divider"></div>
+
+                <p class="suggestion-heading">
+                    TRY ASKING
+                </p>
+
+                <button class="prompt-button"
+                    data-prompt="Help me create a simple morning skincare routine.">
+                    Build a skincare routine ↗
+                </button>
+
+                <button class="prompt-button"
+                    data-prompt="I want a natural everyday makeup look. What products should I consider?">
+                    Find an everyday makeup look ↗
+                </button>
+
+                <button class="prompt-button"
+                    data-prompt="My hair is dry and frizzy. What haircare routine would you recommend?">
+                    Care for dry hair ↗
+                </button>
+
+                <button class="prompt-button"
+                    data-prompt="Recommend a L'Oreal fragrance for everyday use.">
+                    Discover fragrances ↗
+                </button>
+
+            </aside>
+
+            <section class="chat-card">
+
+                <div class="chat-header">
+
+                    <div class="assistant-profile">
+                        <div class="avatar">L</div>
+
+                        <div>
+                            <h3>L'Oréal Beauty Assistant</h3>
+                            <p><span class="online-dot"></span> ONLINE BEAUTY ASSISTANT</p>
+                        </div>
+                    </div>
+
+                    <button id="clearChat" class="clear-button">
+                        New Chat ↻
+                    </button>
+
+                </div>
+
+                <div class="latest-question">
+                    <span>YOUR LATEST QUESTION</span>
+                    <p id="latestQuestion">
+                        Your question will appear here.
+                    </p>
+                </div>
+
+                <div id="chatWindow" class="chat-window">
+
+                    <div class="message assistant-message">
+                        <div class="message-avatar">L</div>
+
+                        <div class="message-content">
+                            <span class="sender">BEAUTY ASSISTANT</span>
+
+                            <div class="bubble">
+                                Hello! Welcome to your L'Oréal Beauty
+                                Assistant. I'm here to help you explore
+                                skincare, makeup, haircare, and fragrance.
+
+                                What would you like to discover today?
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="chatStatus" class="chat-status"></div>
+
+                <form id="chatForm" class="chat-form">
+
+                    <input
+                        type="text"
+                        id="userInput"
+                        placeholder="Ask a beauty question..."
+                        autocomplete="off"
+                        maxlength="1200"
+                        required
+                    >
+
+                    <button type="submit" id="sendButton">
+                        ➤
+                    </button>
+
+                </form>
+
+                <p class="disclaimer">
+                    AI-generated beauty suggestions. This is a student
+                    demonstration, not an official L'Oréal service.
+                </p>
+
+            </section>
+
+        </div>
+
+    </section>
+
+    <section class="closing-section">
+        <p class="eyebrow">BEAUTY IS PERSONAL</p>
+
+        <h2>Because you're worth it.</h2>
+
+        <p>
+            Explore new ideas, discover products, and create
+            routines that reflect your individual style.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-logo">L'ORÉAL PARIS</div>
+    <p>PROJECT 8 · AI BEAUTY ASSISTANT</p>
+    <p>MADE FOR LEARNING</p>
+</footer>
+
+</body>
 </html>
